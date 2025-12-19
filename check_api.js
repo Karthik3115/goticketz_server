@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 async function testFlow() {
-    const BASE_URL = 'http://localhost:4000/api';
+    const BASE_URL = 'https://goticketz-server.onrender.com/api';
     let cookie = '';
     let eventId = '';
     let ticketId = '';
