@@ -2,7 +2,7 @@ import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
-import mongoose from 'mongoose';
+import connectDB from './Db/db.js';
 
 dotenv.config();
 
@@ -17,12 +17,9 @@ app.use(cors({
 }));
 
 const PORT = process.env.PORT || 5000;
-const MONGO_URI = process.env.MONGO_URI;
 
 // Database Connection
-mongoose.connect(MONGO_URI)
-    .then(() => console.log('MongoDB Connected'))
-    .catch((err) => console.error('MongoDB Connection Error:', err));
+connectDB();
 
 // Routes
 import authRoutes from './Routes/authRoutes.js';

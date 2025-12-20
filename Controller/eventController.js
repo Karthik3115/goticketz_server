@@ -4,7 +4,7 @@ import { Event } from '../Model/model.js';
 const generateSeatLayout = (totalSeats) => {
     const seats = [];
     const rowLabels = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T'];
-    const seatsPerRow = 10;
+    const seatsPerRow = 20;
     const rows = Math.ceil(totalSeats / seatsPerRow);
 
     for (let r = 0; r < rows; r++) {
