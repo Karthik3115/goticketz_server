@@ -4,7 +4,7 @@ import { User } from '../Model/model.js';
 
 export const register = async (req, res) => {
     try {
-        const { name, email, password } = req.body;
+        const { name, email, password, role } = req.body;
 
         // Check if user exists
         const existingUser = await User.findOne({ email });
@@ -19,7 +19,8 @@ export const register = async (req, res) => {
         const user = new User({
             name,
             email,
-            password: hashedPassword
+            password: hashedPassword,
+            role: role || 'user'
         });
 
         await user.save();
